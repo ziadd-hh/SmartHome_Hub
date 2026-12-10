@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartHome Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="blobs" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+</div>
+
+<!-- ============ NAV ============ -->
+<div class="wrap">
+  <header class="nav glass reveal">
+    <a class="logo" href="#home"><span class="mark"></span><span id="brand">SmartHome Hub</span></a>
+    <nav class="links" id="links">
+      <a href="#home" data-link="home">Home</a>
+      <a href="#devices" data-link="devices">Devices</a>
+      <a href="#modes" data-link="modes">Modes</a>
+      <a href="#remote" data-link="remote">Remote</a>
+      <a href="#features" data-link="features">Features</a>
+      <a href="#activity" data-link="activity">Activity</a>
+      <a href="#settings" data-link="settings">Settings</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="undoBtn" title="Undo"></button>
+      <button class="icon-btn" id="redoBtn" title="Redo"></button>
+      <button class="theme" id="themeBtn" aria-label="Switch theme">
+        <span class="track"><span class="knob" id="knob"></span></span>
+        <span id="themeLabel">Light</span>
+      </button>
+      <button class="btn small" id="addBtn"></button>
+    </div>
+  </header>
+</div>
+
+<div class="offline" id="offline" hidden>Can't reach SmartHome Hub. Make sure SmartHomeHub.exe is running.</div>
+
+<!-- ============ HOME ============ -->
+<main id="page-home" class="view page">
+  <section class="hero">
+    <p class="eyebrow" id="greeting">Welcome</p>
+    <h1>Welcome <span class="u">home</span>.</h1>
+    <p id="heroSub">Loading your home…</p>
+  </section>
+
+  <div class="stats reveal">
+    <div class="stat glass"><span class="stat-ic" data-icon="grid"></span><span class="num" id="statTotal">0</span><span class="muted">Devices</span></div>
+    <div class="stat glass"><span class="stat-ic" data-icon="power"></span><span class="num" id="statOn">0</span><span class="muted">Running</span></div>
+    <div class="stat glass"><span class="stat-ic" data-icon="moon"></span><span class="num" id="statOff">0</span><span class="muted">Off</span></div>
+    <div class="stat glass"><span class="stat-ic" data-icon="home"></span><span class="num" id="statRooms">0</span><span class="muted">Rooms</span></div>
+  </div>
+
+  <section class="card glass reveal">
+    <div class="head"><h2>Modes <span class="tag">(Strategy)</span></h2><a class="more" href="#modes">Details</a></div>
+    <div class="seg" id="homeModes"></div>
+  </section>
+
+  <section class="card glass reveal">
+    <div class="head"><h2>Your devices <span class="tag">(Observer)</span></h2><div class="chips" id="roomChips"></div></div>
+    <div class="tiles" id="homeTiles"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card glass reveal">
+      <div class="head"><h2>Recent activity <span class="tag">(Observer)</span></h2><a class="more" href="#activity">See all</a></div>
+      <div class="feed" id="homeActivity"></div>
+    </section>
+    <section class="card glass reveal">
+      <div class="head"><h2>Notifications <span class="tag">(Observer)</span></h2></div>
+      <div class="feed" id="homeNotes"></div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ DEVICES ============ -->
+<main id="page-devices" class="view page" hidden>
+  <section class="page-head">
+    <h1>Devices</h1>
+    <p>Add, rename, move or remove the devices in your home.</p>
+  </section>
+
+  <section class="card glass reveal" id="addCard">
+    <h2>Add a device <span class="tag">(Factory Method)</span></h2>
+    <div class="cat-title">1 · Choose a type</div>
+    <div class="tgrid" id="typeGrid"></div>
+    <form id="addForm" class="add-form locked" autocomplete="off">
+      <div class="cat-title">2 · Details</div>
+      <div class="form-grid">
+        <label>Name<input id="addName" maxlength="30" placeholder="e.g. Reading Lamp"></label>
+        <label>Room<input id="addRoom" maxlength="30" list="roomList" placeholder="e.g. Bedroom"></label>
+      </div>
+      <div class="form-grid" id="addSettings"></div>
+      <label class="switch-row">Start switched on <span class="toggle"><input type="checkbox" id="addOn"><span></span></span></label>
+      <button class="btn wide" type="submit" id="addSubmit">Add device</button>
+    </form>
+    <datalist id="roomList"></datalist>
+  </section>
+
+  <section class="card glass reveal">
+    <div class="head"><h2>All devices</h2><span class="muted" id="deviceCount"></span></div>
+    <div id="manageList"></div>
+  </section>
+</main>
+
+<!-- ============ MODES ============ -->
+<main id="page-modes" class="view page" hidden>
+  <section class="page-head">
+    <h1>Modes <span class="tag">(Strategy)</span></h1>
+    <p>Change how your whole home behaves with one tap.</p>
+  </section>
+  <section class="card glass reveal">
+    <div class="mgrid" id="modeCards"></div>
+    <p class="hint" id="modeHint"></p>
+  </section>
+  <div class="grid2">
+    <section class="card glass reveal"><h2>What changed</h2><div class="feed" id="modeActions"></div></section>
+    <section class="card glass reveal"><h2>Devices now</h2><div class="mini" id="modeDevices"></div></section>
+  </div>
+</main>
+
+<!-- ============ REMOTE ============ -->
+<main id="page-remote" class="view page" hidden>
+  <section class="page-head">
+    <h1>Remote <span class="tag">(Command)</span></h1>
+    <p>Control any device, and undo it if you change your mind.</p>
+  </section>
+  <div class="remote-layout">
+    <section class="card glass reveal remote">
+      <label>Device<select id="remoteSel"></select></label>
+      <div class="screen" id="remoteScreen"></div>
+      <div class="rpower" id="remotePower"></div>
+      <div id="remoteSteps"></div>
+      <div class="rrow">
+        <button class="rbtn" id="rUndo"></button>
+        <button class="rbtn" id="rRedo"></button>
+        <button class="rbtn" id="rNight"></button>
+      </div>
+    </section>
+    <section class="card glass reveal">
+      <div class="head"><h2>Recent commands</h2></div>
+      <div class="feed" id="remoteHistory"></div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ FEATURES ============ -->
+<main id="page-features" class="view page" hidden>
+  <section class="page-head">
+    <h1>Smart features <span class="tag">(Decorator)</span></h1>
+    <p>Give any device extra abilities. Mix and match as you like.</p>
+  </section>
+  <section class="card glass reveal">
+    <h2>Choose a device</h2>
+    <div class="chips big" id="featDevices"></div>
+    <div class="chain" id="featChain"></div>
+  </section>
+  <section class="card glass reveal">
+    <div class="head"><h2>Available features</h2><button class="btn ghost small" id="featReset">Remove all</button></div>
+    <div class="tgrid" id="featCards"></div>
+  </section>
+  <div class="grid2">
+    <section class="card glass reveal"><h2>Device controls</h2><div id="featControls"></div></section>
+    <section class="card glass reveal"><h2>Feature controls</h2><div id="featPanels"></div></section>
+  </div>
+</main>
+
+<!-- ============ ACTIVITY ============ -->
+<main id="page-activity" class="view page" hidden>
+  <section class="page-head">
+    <h1>Activity <span class="tag">(Observer)</span></h1>
+    <p>Everything that happens in your home, as it happens.</p>
+  </section>
+  <div class="grid2">
+    <section class="card glass reveal">
+      <div class="head"><h2>Live monitor</h2><span class="live"><i></i>Live</span></div>
+      <div class="feed" id="monitorFeed"></div>
+    </section>
+    <section class="card glass reveal">
+      <h2>Connected panels</h2>
+      <p class="hint">Disconnect a panel and it stops getting updates.</p>
+      <div id="panelList"></div>
+    </section>
+  </div>
+  <div class="grid2">
+    <section class="card glass reveal"><h2>Quick switches</h2><div class="mini" id="quickList"></div></section>
+    <section class="card glass reveal">
+      <div class="head"><h2>History</h2><button class="btn ghost small" id="clearHistory">Clear</button></div>
+      <div class="feed" id="historyFeed"></div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ SETTINGS ============ -->
+<main id="page-settings" class="view page" hidden>
+  <section class="page-head">
+    <h1>Settings <span class="tag">(Singleton)</span></h1>
+    <p>Preferences shared by the whole system.</p>
+  </section>
+  <div class="grid2">
+    <section class="card glass reveal">
+      <h2>Preferences</h2>
+      <form id="settingsForm" autocomplete="off">
+        <label>Home name<input data-key="appName" maxlength="30"></label>
+        <label>Default mode
+          <select data-key="defaultMode"><option value="eco">Eco</option><option value="comfort">Comfort</option><option value="away">Away</option></select>
+        </label>
+        <label>Eco temperature <b data-out="ecoTemperature"></b><input type="range" min="16" max="30" data-key="ecoTemperature"></label>
+        <label>Comfort temperature <b data-out="comfortTemperature"></b><input type="range" min="16" max="30" data-key="comfortTemperature"></label>
+        <label class="switch-row">Pop-up notifications <span class="toggle"><input type="checkbox" data-key="notificationsEnabled"><span></span></span></label>
+        <label>Notification time
+          <select data-key="toastDuration"><option value="2000">2 seconds</option><option value="3500">3.5 seconds</option><option value="5000">5 seconds</option><option value="8000">8 seconds</option></select>
+        </label>
+        <label>Theme
+          <select data-key="theme"><option value="light">Light</option><option value="dark">Dark</option></select>
+        </label>
+      </form>
+    </section>
+    <div>
+      <section class="card glass reveal">
+        <h2>System</h2>
+        <div class="sysinfo" id="sysInfo"></div>
+        <button class="btn ghost small" id="sysCheck">Run system check</button>
+        <div class="sysout" id="sysOut"></div>
+      </section>
+      <section class="card glass reveal">
+        <h2>Data</h2>
+        <p class="hint">Your home is saved on this computer, in the data folder.</p>
+        <div class="btn-row">
+          <button class="btn ghost small" id="resetSettings">Reset preferences</button>
+          <button class="btn ghost small" id="restoreSample">Restore sample home</button>
+          <button class="btn small danger" id="deleteAll">Delete all devices</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>SmartHome Hub · Simulated smart home</footer>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="overlay" id="overlay">
+  <form class="modal glass" id="modalForm" autocomplete="off">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="btn-row end">
+      <button type="button" class="btn ghost small" id="modalCancel">Cancel</button>
+      <button type="submit" class="btn small" id="modalOk">OK</button>
+    </div>
+  </form>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
